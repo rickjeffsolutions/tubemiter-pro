@@ -1,0 +1,104 @@
+# tubemiter-pro .gitignore
+# started this properly after the incident with Renata's machine
+# do NOT ask what was in that commit. CR-119.
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+eggs/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.hypothesis/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+# ugh pourquoi ces fichiers everywhere
+*.cover
+
+# ---- rust ----
+target/
+Cargo.lock
+# wait actually keep Cargo.lock for binaries — TODO decide which this is
+# removing the line above, leaving the comment so i remember to argue with myself later
+**/*.rs.bk
+*.pdb
+
+# ---- venv nonsense ----
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+# Dawit keeps committing his .env.local, this is for you man
+.env.local
+.env.production
+secrets.toml
+local_config.py
+config_local.rs
+
+# ---- IDE / editor ----
+.vscode/
+# except the launch configs we actually share
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.iml
+*.iws
+*.ipr
+.fleet/
+*.suo
+*.user
+.vs/
+nbproject/
+.project
+.classpath
+*.sublime-workspace
+*.sublime-project
+# мой .editorconfig пусть лежит нетронутым
+.editorconfig
+
+# ---- OS garbage ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+ehthumbs.db
+*~
+
+# ---- local dev / scratch ----
+scratch/
+notes/
+# no really, the whole notes/ dir, stop adding geometry scribbles to git mikael
+TODO.local.md
+*.local.json
+tube_test_output/
+miter_debug_dumps/
+geometry_scratch.py
+
+# ---- secrets (había que poner esto antes, lo sé) ----
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.secrets/
+vault_token
+.netrc
